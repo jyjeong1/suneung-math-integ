@@ -2,7 +2,6 @@ services:
   - type: web
     name: suneung-math-integ
     runtime: python
-    rootDir: integral
     buildCommand: pip install -r requirements.txt
     startCommand: python server.py
     envVars:
