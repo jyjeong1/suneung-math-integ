@@ -496,7 +496,7 @@ const QUESTION_BANK = [
   {
     "_type": "indefinite",
     "type": "부정적분",
-    "problem": "함수 $f(x) = e^x \\sin x$에 대하여 $\\int f(x) dx$를 구하고, 이를 이용하여 다음을 계산하시오.\n\n$\\int_0^{\\pi} x \\cdot f'(x) dx$의 값이 $ae^{\\pi} + b$일 때, $a + b$의 값은?",
+    "problem": "함수 $f(x) = e^x \\sin x$에 대하여 $\\int f(x) dx$를 구하고, 이를 이용하여 다음을 계산하시오.\n\n$\\int_0^{\\pi} x \\cdot f'(x) dx$의 값이 $ae^{\\pi} + b$일 때의 값을 구하시오.",
     "answerType": "choice",
     "choices": [
       "① $-1$",
@@ -515,7 +515,7 @@ const QUESTION_BANK = [
   {
     "_type": "indefinite",
     "type": "부정적분",
-    "problem": "함수 $f(x) = e^x \\sin x$에 대하여 다음을 만족하는 $F(x)$를 구하시오.\n\n$$\\int_0^{\\pi} f(x) dx = F(\\pi) - F(0)$$\n\n여기서 $F'(x) = f(x)$이고, $F(0) = 0$일 때, $F\\left(\\frac{\\pi}{2}\\right)$의 값은?\n\n(단, $e^x \\sin x$의 부정적분을 구할 때 부분적분을 두 번 사용하며, 계산 과정에서 나타나는 $e^x(a\\sin x + b\\cos x)$ 형태의 식에서 $a^2 + b^2$의 값을 활용한다.)",
+    "problem": "함수 $f(x) = e^x \\sin x$에 대하여 다음을 만족하는 $F(x)$를 구하시오.\n\n$$\\int_0^{\\pi} f(x) dx = F(\\pi) - F(0)$$\n\n여기서 $F'(x) = f(x)$이고, $F(0) = 0$일 때, $F\\left(\\frac{\\pi}{2}\\right)$의 값은?\n\n(단, $e^x \\sin x$의 부정적분을 구할 때 부분적분을 두 번 사용하며, 계산 과정에서 나타나는 $e^x(a\\sin x + b\\cos x)$ 형태의 식에서 의 값을 활용한다.)",
     "answerType": "choice",
     "choices": [
       "① $\\frac{e^{\\pi/2}}{2}$",
@@ -525,7 +525,7 @@ const QUESTION_BANK = [
       "⑤ $\\frac{e^{\\pi/2} - 1}{5}$"
     ],
     "answer": 2,
-    "explanation": "**[핵심 개념]**\n- 미적분학의 기본 정리: $F'(x) = f(x)$이면 $\\int_a^b f(x)dx = F(b) - F(a)$\n- 부분적분 공식: $\\int u \\, dv = uv - \\int v \\, du$\n- $e^x$와 삼각함수의 곱의 적분은 부분적분을 반복하여 순환 구조를 만듦\n- $e^x(a\\sin x + b\\cos x)$ 형태에서 $a^2 + b^2$를 이용하여 계수 결정\n\n**[풀이]**\n\n**Step 1: $\\int e^x \\sin x \\, dx$ 계산 (첫 번째 부분적분)**\n\n$u = \\sin x$, $dv = e^x dx$로 놓으면:\n- $du = \\cos x \\, dx$\n- $v = e^x$\n\n$$\\int e^x \\sin x \\, dx = e^x \\sin x - \\int e^x \\cos x \\, dx$$\n\n**Step 2: $\\int e^x \\cos x \\, dx$ 계산 (두 번째 부분적분)**\n\n$u = \\cos x$, $dv = e^x dx$로 놓으면:\n- $du = -\\sin x \\, dx$\n- $v = e^x$\n\n$$\\int e^x \\cos x \\, dx = e^x \\cos x + \\int e^x \\sin x \\, dx$$\n\n**Step 3: 순환 구조 풀이**\n\nStep 1의 결과에 Step 2를 대입:\n\n$$\\int e^x \\sin x \\, dx = e^x \\sin x - \\left(e^x \\cos x + \\int e^x \\sin x \\, dx\\right)$$\n\n$$\\int e^x \\sin x \\, dx = e^x \\sin x - e^x \\cos x - \\int e^x \\sin x \\, dx$$\n\n$$2\\int e^x \\sin x \\, dx = e^x(\\sin x - \\cos x)$$\n\n$$\\int e^x \\sin x \\, dx = \\frac{e^x(\\sin x - \\cos x)}{2} + C$$\n\n따라서:\n$$F(x) = \\frac{e^x(\\sin x - \\cos x)}{2} + C$$\n\n**Step 4: 초기조건 $F(0) = 0$ 적용**\n\n$$F(0) = \\frac{e^0(\\sin 0 - \\cos 0)}{2} + C = \\frac{1(0 - 1)}{2} + C = -\\frac{1}{2} + C = 0$$\n\n$$C = \\frac{1}{2}$$\n\n따라서:\n$$F(x) = \\frac{e^x(\\sin x - \\cos x)}{2} + \\frac{1}{2} = \\frac{e^x(\\sin x - \\cos x) + 1}{2}$$\n\n**Step 5: $F\\left(\\frac{\\pi}{2}\\right)$ 계산**\n\n$$F\\left(\\frac{\\pi}{2}\\right) = \\frac{e^{\\pi/2}\\left(\\sin\\frac{\\pi}{2} - \\cos\\frac{\\pi}{2}\\right) + 1}{2}$$\n\n$\\sin\\frac{\\pi}{2} = 1$, $\\cos\\frac{\\pi}{2} = 0$이므로:\n\n$$F\\left(\\frac{\\pi}{2}\\right) = \\frac{e^{\\pi/2}(1 - 0) + 1}{2} = \\frac{e^{\\pi/2} + 1}{2}$$\n\n**[정답 확인]**\n$F\\left(\\frac{\\pi}{2}\\right) = \\frac{e^{\\pi/2} + 1}{2}$이므로 정답은 ③번입니다.\n\n**[오답 분석]**\n- ① $\\frac{e^{\\pi/2}}{2}$: 초기조건 $F(0)=0$을 반영하지 않은 경우\n- ② $\\frac{e^{\\pi/2} - 1}{2}$: 부분적분 중 부호 오류로 $(\\sin x + \\cos x)$로 잘못 계산한 경우\n- ④ $\\frac{2e^{\\pi/2} - 1}{5}$: 순환 구조 풀이 시 계수를 2가 아닌 다른 값으로 계산한 경우\n- ⑤ $\\frac{e^{\\pi/2} - 1}{5}$: 여러 계산 오류가 복합적으로 발생한 경우\n\n**[핵심 포인트]**\n- $e^x$와 삼각함수의 곱을 적분할 때는 부분적분을 2회 반복하면 원래 적분이 다시 나타나는 순환 구조를 만들어 양변을 정렬하여 푼다.\n- 초기조건 $F(0) = 0$은 반드시 적용하여 적분상수를 결정해야 한다.",
+    "explanation": "**[핵심 개념]**\n- 미적분학의 기본 정리: $F'(x) = f(x)$이면 $\\int_a^b f(x)dx = F(b) - F(a)$\n- 부분적분 공식: $\\int u \\, dv = uv - \\int v \\, du$\n- $e^x$와 삼각함수의 곱의 적분은 부분적분을 반복하여 순환 구조를 만듦\n- $e^x(a\\sin x + b\\cos x)$ 형태에서 를 이용하여 계수 결정\n\n**[풀이]**\n\n**Step 1: $\\int e^x \\sin x \\, dx$ 계산 (첫 번째 부분적분)**\n\n$u = \\sin x$, $dv = e^x dx$로 놓으면:\n- $du = \\cos x \\, dx$\n- $v = e^x$\n\n$$\\int e^x \\sin x \\, dx = e^x \\sin x - \\int e^x \\cos x \\, dx$$\n\n**Step 2: $\\int e^x \\cos x \\, dx$ 계산 (두 번째 부분적분)**\n\n$u = \\cos x$, $dv = e^x dx$로 놓으면:\n- $du = -\\sin x \\, dx$\n- $v = e^x$\n\n$$\\int e^x \\cos x \\, dx = e^x \\cos x + \\int e^x \\sin x \\, dx$$\n\n**Step 3: 순환 구조 풀이**\n\nStep 1의 결과에 Step 2를 대입:\n\n$$\\int e^x \\sin x \\, dx = e^x \\sin x - \\left(e^x \\cos x + \\int e^x \\sin x \\, dx\\right)$$\n\n$$\\int e^x \\sin x \\, dx = e^x \\sin x - e^x \\cos x - \\int e^x \\sin x \\, dx$$\n\n$$2\\int e^x \\sin x \\, dx = e^x(\\sin x - \\cos x)$$\n\n$$\\int e^x \\sin x \\, dx = \\frac{e^x(\\sin x - \\cos x)}{2} + C$$\n\n따라서:\n$$F(x) = \\frac{e^x(\\sin x - \\cos x)}{2} + C$$\n\n**Step 4: 초기조건 $F(0) = 0$ 적용**\n\n$$F(0) = \\frac{e^0(\\sin 0 - \\cos 0)}{2} + C = \\frac{1(0 - 1)}{2} + C = -\\frac{1}{2} + C = 0$$\n\n$$C = \\frac{1}{2}$$\n\n따라서:\n$$F(x) = \\frac{e^x(\\sin x - \\cos x)}{2} + \\frac{1}{2} = \\frac{e^x(\\sin x - \\cos x) + 1}{2}$$\n\n**Step 5: $F\\left(\\frac{\\pi}{2}\\right)$ 계산**\n\n$$F\\left(\\frac{\\pi}{2}\\right) = \\frac{e^{\\pi/2}\\left(\\sin\\frac{\\pi}{2} - \\cos\\frac{\\pi}{2}\\right) + 1}{2}$$\n\n$\\sin\\frac{\\pi}{2} = 1$, $\\cos\\frac{\\pi}{2} = 0$이므로:\n\n$$F\\left(\\frac{\\pi}{2}\\right) = \\frac{e^{\\pi/2}(1 - 0) + 1}{2} = \\frac{e^{\\pi/2} + 1}{2}$$\n\n**[정답 확인]**\n$F\\left(\\frac{\\pi}{2}\\right) = \\frac{e^{\\pi/2} + 1}{2}$이므로 정답은 ③번입니다.\n\n**[오답 분석]**\n- ① $\\frac{e^{\\pi/2}}{2}$: 초기조건 $F(0)=0$을 반영하지 않은 경우\n- ② $\\frac{e^{\\pi/2} - 1}{2}$: 부분적분 중 부호 오류로 $(\\sin x + \\cos x)$로 잘못 계산한 경우\n- ④ $\\frac{2e^{\\pi/2} - 1}{5}$: 순환 구조 풀이 시 계수를 2가 아닌 다른 값으로 계산한 경우\n- ⑤ $\\frac{e^{\\pi/2} - 1}{5}$: 여러 계산 오류가 복합적으로 발생한 경우\n\n**[핵심 포인트]**\n- $e^x$와 삼각함수의 곱을 적분할 때는 부분적분을 2회 반복하면 원래 적분이 다시 나타나는 순환 구조를 만들어 양변을 정렬하여 푼다.\n- 초기조건 $F(0) = 0$은 반드시 적용하여 적분상수를 결정해야 한다.",
     "difficulty": "lv4",
     "_qid": "A-0084",
     "_reviewed": false,
@@ -1708,7 +1708,7 @@ const QUESTION_BANK = [
       "⑤ $e^x\\sin x - e^x\\cos x + C$"
     ],
     "answer": 1,
-    "explanation": "**[핵심 개념]**\n\n부정적분 $\\int e^x \\sin(x) \\, dx$를 구하기 위해서는 **부분적분(Integration by Parts)**을 사용합니다. 부분적분 공식은 $\\int u \\, dv = uv - \\int v \\, du$이며, 지수함수와 삼각함수가 곱해진 형태일 때는 부분적분을 반복하거나 연립방정식을 세우는 방법이 효과적입니다.\n\n**[풀이]**\n\n$I = \\int e^x \\sin(x) \\, dx$라고 놓겠습니다.\n\n**첫 번째 부분적분:**\n- $u = \\sin x$, $dv = e^x dx$\n- $du = \\cos x \\, dx$, $v = e^x$\n\n$$I = e^x \\sin x - \\int e^x \\cos x \\, dx$$\n\n**두 번째 부분적분:**\n$\\int e^x \\cos x \\, dx$를 구하기 위해 다시 부분적분합니다.\n- $u = \\cos x$, $dv = e^x dx$\n- $du = -\\sin x \\, dx$, $v = e^x$\n\n$$\\int e^x \\cos x \\, dx = e^x \\cos x - \\int e^x(-\\sin x) \\, dx = e^x \\cos x + \\int e^x \\sin x \\, dx$$\n\n$$\\int e^x \\cos x \\, dx = e^x \\cos x + I$$\n\n**원래 식에 대입:**\n\n$$I = e^x \\sin x - (e^x \\cos x + I)$$\n\n$$I = e^x \\sin x - e^x \\cos x - I$$\n\n$$2I = e^x \\sin x - e^x \\cos x$$\n\n$$2I = e^x(\\sin x - \\cos x)$$\n\n$$I = \\frac{1}{2}e^x(\\sin x - \\cos x) + C$$\n\n**[정답 확인]**\n\n미분으로 검증: $\\frac{d}{dx}\\left[\\frac{1}{2}e^x(\\sin x - \\cos x)\\right] = \\frac{1}{2}[e^x(\\sin x - \\cos x) + e^x(\\cos x + \\sin x)] = \\frac{1}{2}e^x \\cdot 2\\sin x = e^x \\sin x$ ✓\n\n**[오답 분석]**\n\n- **②번**: 정답과 동일하므로 혼동 가능하지만, 선택지를 다시 확인하면 ①번이 정답입니다.\n- **③번**: 계수 $\\frac{1}{2}$를 빠뜨린 오답입니다. $2I = e^x(\\sin x - \\cos x)$에서 2로 나누지 않은 경우입니다.\n- **④번**: 부분적분 과정에서 $\\cos x$ 항을 누락하고 $\\sin x$만 남긴 오답입니다.\n- **⑤번**: 부분적분을 한 번만 수행하고 종료한 오답이며, 계수도 없습니다.\n\n**[핵심 포인트]**\n\n지수함수와 삼각함수의 곱의 부정적분은 **부분적분을 2회 반복하면 원래 적분이 다시 나타나는 성질**을 이용하여 연립방정식처럼 풀어야 합니다. 최종 답에서 **계수 $\\frac{1}{2}$를 절대 빠뜨리면 안 됩니다.**",
+    "explanation": "**[핵심 개념]**\n\n부정적분 $\\int e^x \\sin(x) \\, dx$를 구하기 위해서는 **부분적분(Integration by Parts)**을 사용합니다. 부분적분 공식은 $\\int u \\, dv = uv - \\int v \\, du$이며, 지수함수와 삼각함수가 곱해진 형태일 때는 부분적분을 반복하거나 연립방정식을 세우는 방법이 효과적입니다.\n\n**[풀이]**\n\n$I = \\int e^x \\sin(x) \\, dx$라고 놓겠습니다.\n\n**첫 번째 부분적분:**\n- $u = \\sin x$, $dv = e^x dx$\n- $du = \\cos x \\, dx$, $v = e^x$\n\n$$I = e^x \\sin x - \\int e^x \\cos x \\, dx$$\n\n**두 번째 부분적분:**\n$\\int e^x \\cos x \\, dx$를 구하기 위해 다시 부분적분합니다.\n- $u = \\cos x$, $dv = e^x dx$\n- $du = -\\sin x \\, dx$, $v = e^x$\n\n$$\\int e^x \\cos x \\, dx = e^x \\cos x - \\int e^x(-\\sin x) \\, dx = e^x \\cos x + \\int e^x \\sin x \\, dx$$\n\n$$\\int e^x \\cos x \\, dx = e^x \\cos x + I$$\n\n**원래 식에 대입:**\n\n$$I = e^x \\sin x - (e^x \\cos x + I)$$\n\n$$I = e^x \\sin x - e^x \\cos x - I$$\n\n$$2I = e^x \\sin x - e^x \\cos x$$\n\n$$2I = e^x(\\sin x - \\cos x)$$\n\n$$I = \\frac{1}{2}e^x(\\sin x - \\cos x) + C$$\n\n**[정답 확인]**\n\n미분으로 검증: $\\frac{d}{dx}\\left[\\frac{1}{2}e^x(\\sin x - \\cos x)\\right] = \\frac{1}{2}[e^x(\\sin x - \\cos x) + e^x(\\cos x + \\sin x)] = \\frac{1}{2}e^x \\cdot 2\\sin x = e^x \\sin x$ ✓\n\n**[오답 분석]**\n\n- **③번**: 계수 $\\frac{1}{2}$를 빠뜨린 오답입니다. $2I = e^x(\\sin x - \\cos x)$에서 2로 나누지 않은 경우입니다.\n- **④번**: 부분적분 과정에서 $\\cos x$ 항을 누락하고 $\\sin x$만 남긴 오답입니다.\n- **⑤번**: 부분적분을 한 번만 수행하고 종료한 오답이며, 계수도 없습니다.\n\n**[핵심 포인트]**\n\n지수함수와 삼각함수의 곱의 부정적분은 **부분적분을 2회 반복하면 원래 적분이 다시 나타나는 성질**을 이용하여 연립방정식처럼 풀어야 합니다. 최종 답에서 **계수 $\\frac{1}{2}$를 절대 빠뜨리면 안 됩니다.",
     "_type": "integral_basic",
     "_qid": "U-0071",
     "_reviewed": false,
@@ -2511,11 +2511,11 @@ const QUESTION_BANK = [
     "answer": 4,
     "answerType": "choice",
     "choices": [
-      "① $\\log{\\left(\\frac{14}{3} \\right)}$",
-      "② $\\log{\\left(\\frac{12}{3} \\right)}$",
-      "③ $\\log{\\left(\\frac{15}{3} \\right)}$",
-      "④ $\\log{\\left(\\frac{11}{3} \\right)}$",
-      "⑤ $\\log{\\left(\\frac{13}{3} \\right)}$"
+      "① $\\ln{\\left(\\frac{14}{3} \\right)}$",
+      "② $\\ln{\\left(\\frac{12}{3} \\right)}$",
+      "③ $\\ln{\\left(\\frac{15}{3} \\right)}$",
+      "④ $\\ln{\\left(\\frac{11}{3} \\right)}$",
+      "⑤ $\\ln{\\left(\\frac{13}{3} \\right)}$"
     ],
     "problem": "$\\int_1^3\\dfrac{2x+1}{x^2+x+1}\\,dx$의 값은?",
     "explanation": "**[핵심 개념]**\n분자가 분모의 미분 형태일 때 사용하는 적분 공식: $\\int \\frac{f'(x)}{f(x)}dx = \\ln|f(x)| + C$\n\n분모를 미분한 후, 분자와 비교하여 적절히 변형하는 치환적분 기법이 필요합니다.\n\n**[풀이]**\n\n분모를 $f(x) = x^2 + x + 1$이라 하면, \n$$f'(x) = 2x + 1$$\n\n놀랍게도 분자가 정확히 분모의 미분과 같습니다.\n\n따라서:\n$$\\int_1^3\\frac{2x+1}{x^2+x+1}dx = \\int_1^3\\frac{f'(x)}{f(x)}dx = \\left[\\ln|x^2+x+1|\\right]_1^3$$\n\n**상한에서의 값:**\n$$x=3일 때: x^2+x+1 = 9+3+1 = 13$$\n\n**하한에서의 값:**\n$$x=1일 때: x^2+x+1 = 1+1+1 = 3$$\n\n**계산:**\n$$\\left[\\ln|x^2+x+1|\\right]_1^3 = \\ln 13 - \\ln 3 = \\ln\\left(\\frac{13}{3}\\right)$$\n\n**💡 포인트:** 분자가 분모의 미분 형태인지 먼저 확인하세요. 이 경우 $\\int \\frac{f'(x)}{f(x)}dx = \\ln|f(x)| + C$를 바로 적용할 수 있으므로 계산이 매우 간단해집니다.",
@@ -3024,11 +3024,11 @@ const QUESTION_BANK = [
     "answer": 0,
     "answerType": "choice",
     "choices": [
-      "① $\\log{\\left(2 \\right)}$",
-      "② $\\log{\\left(3 \\right)}$",
-      "③ $\\log{\\left(1 \\right)}$",
-      "④ $\\log{\\left(4 \\right)}$",
-      "⑤ $\\log{\\left(0 \\right)}$"
+      "① $\\ln{\\left(2 \\right)}$",
+      "② $\\ln{\\left(3 \\right)}$",
+      "③ $\\ln{\\left(1 \\right)}$",
+      "④ $\\ln{\\left(4 \\right)}$",
+      "⑤ $\\ln{\\left(0 \\right)}$"
     ],
     "problem": "$\\int_0^2 \\dfrac{2x}{x^2+4}\\,dx$를 구하시오.",
     "explanation": "**[핵심 개념]**\n이 문제는 치환적분(u-substitution)을 이용한 정적분 계산 문제입니다. \n- 피적분함수가 $\\frac{f'(x)}{f(x)}$ 형태일 때: $\\int \\frac{f'(x)}{f(x)}dx = \\ln|f(x)| + C$\n- 로그의 성질: $\\ln a - \\ln b = \\ln\\frac{a}{b}$\n\n**[풀이]**\n\n**Step 1: 피적분함수 분석**\n$$\\int_0^2 \\frac{2x}{x^2+4}\\,dx$$\n\n분자 $2x$가 분모 $x^2+4$의 도함수임을 확인합니다.\n$$\\frac{d}{dx}(x^2+4) = 2x$$\n\n**Step 2: 치환적분 적용**\n$u = x^2 + 4$로 놓으면 $du = 2x\\,dx$\n\n따라서:\n$$\\int_0^2 \\frac{2x}{x^2+4}\\,dx = \\int \\frac{du}{u} = \\ln|u| + C = \\ln|x^2+4| + C$$\n\n**Step 3: 정적분 계산**\n$$\\int_0^2 \\frac{2x}{x^2+4}\\,dx = \\left[\\ln(x^2+4)\\right]_0^2$$\n\n($x^2+4 > 0$이므로 절댓값 기호 제거)\n\n**Step 4: 상한과 하한 대입**\n- $x=2$일 때: $\\ln(2^2+4) = \\ln(8)$\n- $x=0$일 때: $\\ln(0^2+4) = \\ln(4)$\n\n$$\\left[\\ln(x^2+4)\\right]_0^2 = \\ln(8) - \\ln(4) = \\ln\\left(\\frac{8}{4}\\right) = \\ln(2)$$\n\n**💡 포인트:** - **$\\frac{f'(x)}{f(x)}$ 형태는 자동으로 로그함수**가 됨을 빠르게 인식하기\n- **로그의 뺄셈을 나눗셈으로**: $\\ln a - \\ln b = \\ln(a/b)$를 항상 적용하여 간단히 정리하기",
@@ -3081,11 +3081,11 @@ const QUESTION_BANK = [
     "answer": 3,
     "answerType": "choice",
     "choices": [
-      "① $- \\frac{2}{4} + \\frac{\\log{\\left(2 \\right)}}{2}$",
-      "② $- \\frac{0}{4} + \\frac{\\log{\\left(2 \\right)}}{2}$",
-      "③ $- \\frac{3}{4} + \\frac{\\log{\\left(2 \\right)}}{2}$",
-      "④ $- \\frac{1}{4} + \\frac{\\log{\\left(2 \\right)}}{2}$",
-      "⑤ $- \\frac{-1}{4} + \\frac{\\log{\\left(2 \\right)}}{2}$"
+      "① $- \\frac{2}{4} + \\frac{\\ln{\\left(2 \\right)}}{2}$",
+      "② $- \\frac{0}{4} + \\frac{\\ln{\\left(2 \\right)}}{2}$",
+      "③ $- \\frac{3}{4} + \\frac{\\ln{\\left(2 \\right)}}{2}$",
+      "④ $- \\frac{1}{4} + \\frac{\\ln{\\left(2 \\right)}}{2}$",
+      "⑤ $- \\frac{-1}{4} + \\frac{\\ln{\\left(2 \\right)}}{2}$"
     ],
     "problem": "$\\int_0^1 \\dfrac{x^3}{(x^2+1)^2}\\,dx$를 구하시오.",
     "explanation": "**[핵심 개념]**\n\n이 문제는 치환적분과 부분적분을 활용하는 정적분 계산 문제입니다. 분자의 차수가 분모보다 낮은 유리함수 적분에서는 $u = x^2 + 1$과 같은 치환을 먼저 시도하거나, 분자를 분모의 도함수 형태로 변형하는 방법을 사용합니다.\n\n**[풀이]**\n\n**Step 1: 치환을 이용한 적분 분해**\n\n$\\int_0^1 \\frac{x^3}{(x^2+1)^2}\\,dx$를 계산하기 위해 분자 $x^3$을 적절히 변형합니다.\n\n$$x^3 = x \\cdot x^2 = x(x^2+1-1) = x(x^2+1) - x$$\n\n따라서:\n$$\\int_0^1 \\frac{x^3}{(x^2+1)^2}\\,dx = \\int_0^1 \\frac{x(x^2+1)}{(x^2+1)^2}\\,dx - \\int_0^1 \\frac{x}{(x^2+1)^2}\\,dx$$\n\n$$= \\int_0^1 \\frac{x}{x^2+1}\\,dx - \\int_0^1 \\frac{x}{(x^2+1)^2}\\,dx$$\n\n**Step 2: 첫 번째 적분 계산**\n\n$u = x^2 + 1$로 치환하면 $du = 2x\\,dx$이므로:\n\n$$\\int_0^1 \\frac{x}{x^2+1}\\,dx = \\frac{1}{2}\\int_1^2 \\frac{du}{u} = \\frac{1}{2}[\\ln u]_1^2 = \\frac{1}{2}\\ln 2$$\n\n**Step 3: 두 번째 적분 계산**\n\n마찬가지로 $u = x^2 + 1$로 치환하면 $du = 2x\\,dx$:\n\n$$\\int_0^1 \\frac{x}{(x^2+1)^2}\\,dx = \\frac{1}{2}\\int_1^2 \\frac{du}{u^2} = \\frac{1}{2}\\left[-\\frac{1}{u}\\right]_1^2$$\n\n$$= \\frac{1}{2}\\left(-\\frac{1}{2} + 1\\right) = \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4}$$\n\n**Step 4: 최종 답 계산**\n\n$$\\int_0^1 \\frac{x^3}{(x^2+1)^2}\\,dx = \\frac{1}{2}\\ln 2 - \\frac{1}{4} = -\\frac{1}{4} + \\frac{\\ln 2}{2}$$\n\n**💡 포인트:** 1. **분자 변형**: $x^3 = x(x^2+1) - x$ 형태로 분해하여 복잡한 유리함수를 두 개의 간단한 항으로 나누는 것이 핵심입니다.\n\n2. **치환적분**: $u = x^2 + 1$ 치환으로 로그함수와 역함수 적분을 효율적으로 처리할 수 있습니다.",
@@ -3119,11 +3119,11 @@ const QUESTION_BANK = [
     "answer": 0,
     "answerType": "choice",
     "choices": [
-      "① $\\log{\\left(3 \\right)}$",
-      "② $\\log{\\left(4 \\right)}$",
-      "③ $\\log{\\left(2 \\right)}$",
-      "④ $\\log{\\left(5 \\right)}$",
-      "⑤ $\\log{\\left(1 \\right)}$"
+      "① $\\ln{\\left(3 \\right)}$",
+      "② $\\ln{\\left(4 \\right)}$",
+      "③ $\\ln{\\left(2 \\right)}$",
+      "④ $\\ln{\\left(5 \\right)}$",
+      "⑤ $\\ln{\\left(1 \\right)}$"
     ],
     "problem": "$\\int_0^1 \\dfrac{3x^2+1}{x^3+x+1}\\,dx$의 값은?",
     "explanation": "**[핵심 개념]**\n이 문제는 치환적분(u-substitution)을 이용한 부정적분 문제입니다. 특히 분자가 분모의 미분 형태와 관련되어 있을 때 사용하는 중요한 기법입니다.\n\n$\\int \\dfrac{f'(x)}{f(x)}\\,dx = \\ln|f(x)| + C$ 공식을 활용합니다.\n\n**[풀이]**\n\n**1단계: 분모의 도함수 구하기**\n\n분모를 $f(x) = x^3 + x + 1$이라 하면:\n$$f'(x) = 3x^2 + 1$$\n\n**2단계: 분자와 분모의 관계 파악**\n\n놀랍게도 주어진 적분식의 분자 $3x^2 + 1$이 정확히 $f'(x)$와 같습니다!\n\n따라서:\n$$\\int_0^1 \\dfrac{3x^2+1}{x^3+x+1}\\,dx = \\int_0^1 \\dfrac{f'(x)}{f(x)}\\,dx$$\n\n**3단계: 공식 적용**\n\n$\\int \\dfrac{f'(x)}{f(x)}\\,dx = \\ln|f(x)| + C$ 를 적용하면:\n\n$$\\int_0^1 \\dfrac{3x^2+1}{x^3+x+1}\\,dx = \\left[\\ln|x^3+x+1|\\right]_0^1$$\n\n**4단계: 정적분 계산**\n\n상한에서의 값: $x=1$일 때, $x^3+x+1 = 1+1+1 = 3$\n\n하한에서의 값: $x=0$일 때, $x^3+x+1 = 0+0+1 = 1$\n\n따라서:\n$$\\left[\\ln|x^3+x+1|\\right]_0^1 = \\ln 3 - \\ln 1 = \\ln 3 - 0 = \\ln 3$$\n\n**💡 포인트:** 분자가 분모의 도함수 형태인지 먼저 확인하는 것이 중요합니다. 이런 형태의 적분은 항상 $\\ln|f(x)|$ 형태로 나타나므로, 계산 시간을 크게 단축할 수 있습니다.",
